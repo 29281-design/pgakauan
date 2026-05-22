@@ -1,0 +1,185 @@
+<!-- GRADE.HTML -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Horária</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#004a8d;
+      padding:20px 8%;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      color:#ff7a00;
+      font-size:32px;
+      font-weight:bold;
+    }
+
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:40px auto;
+      background:white;
+      border-radius:20px;
+      padding:40px;
+      box-shadow:0 5px 20px rgba(0,0,0,.15);
+    }
+
+    .titulo{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .titulo h1{
+      font-size:55px;
+      color:#ff7a00;
+    }
+
+    .titulo h2{
+      color:#004a8d;
+      font-size:45px;
+      margin-top:-10px;
+    }
+
+    .aluno{
+      text-align:center;
+      font-size:22px;
+      margin-bottom:35px;
+      color:#333;
+    }
+
+    .grade{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .linha{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#004a8d;
+      color:white;
+      padding:25px;
+      border-radius:15px;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .horario{
+      color:#ffb300;
+    }
+
+    footer{
+      margin-top:40px;
+      text-align:center;
+      color:#666;
+      font-size:18px;
+    }
+
+    @media(max-width:768px){
+
+      .linha{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+      }
+
+      .titulo h1{
+        font-size:38px;
+      }
+
+      .titulo h2{
+        font-size:30px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">SENAC</div>
+
+    <div>Portal do Professor</div>
+
+  </header>
+
+  <div class="container">
+
+    <div class="titulo">
+
+      <h1>MUDANÇA</h1>
+      <h2>NA GRADE HORÁRIA</h2>
+
+    </div>
+
+    <div class="professor">
+      Bem-vindo, <span id="professor"></span>
+    </div>
+
+    <div class="grade">
+
+      <div class="linha">
+        <div>SEGUNDA - 3B</div>
+        <div class="horario">10:05 → 11:45</div>
+      </div>
+
+      <div class="linha">
+        <div>QUINTA - 3A</div>
+        <div class="horario">8:55 → 10:05</div>
+      </div>
+
+      <div class="linha">
+        <div>SEXTA - 3C</div>
+        <div class="horario">7:15 → 8:05</div>
+      </div>
+
+    </div>
+
+    <footer>
+      Desde já, agradecemos a compreensão.
+    </footer>
+
+  </div>
+
+  <script>
+
+  let nome = localStorage.getItem("professor");
+
+  document.getElementById("professor").innerHTML = nome;
+
+  // Mensagem quando abrir a grade
+  setTimeout(() => {
+
+    alert("Você caiu no golpe social dos alunos Danilo, Felipe, Miriana, Vitor, Ana Clara e Leandro do 3° BTEC.");
+
+  }, 500);
+
+</script>
+
+</body>
+</html>

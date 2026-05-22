@@ -1,0 +1,214 @@
+<!-- INDEX.HTML -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAC SP</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#004a8d;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:bold;
+      color:#ff7a00;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:25px;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#ff7a00;
+    }
+
+    .banner{
+      height:90vh;
+      background:
+      linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+      url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+
+      color:white;
+      padding:20px;
+    }
+
+    .banner-content{
+      background:rgba(0,0,0,.35);
+      padding:40px;
+      border-radius:20px;
+      backdrop-filter:blur(5px);
+    }
+
+    .banner-content h1{
+      font-size:60px;
+      margin-bottom:15px;
+    }
+
+    .banner-content p{
+      font-size:20px;
+      margin-bottom:30px;
+    }
+
+    .banner-content input{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    .banner-content button{
+      padding:15px 35px;
+      border:none;
+      background:#ff7a00;
+      color:white;
+      font-size:18px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:.3s;
+      font-weight:bold;
+    }
+
+    .banner-content button:hover{
+      background:#e66d00;
+      transform:scale(1.05);
+    }
+
+    footer{
+      background:#004a8d;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    @media(max-width:768px){
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .banner-content h1{
+        font-size:38px;
+      }
+
+      .banner-content p{
+        font-size:16px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">SENAC</div>
+
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Cursos</a>
+      <a href="#">Unidades</a>
+      <a href="#">Contato</a>
+    </nav>
+
+  </header>
+
+  <section class="banner">
+
+    <!-- PARTE DO LOGIN -->
+
+<div class="banner-content">
+
+  <h1>Portal do Professor</h1>
+
+  <p>
+    Consulte sua grade horária atualizada.
+  </p>
+
+  <input type="text" id="login" placeholder="Login do professor">
+
+  <button onclick="entrar()">
+    Clique e veja sua grade horária
+  </button>
+
+</div>
+
+  </section>
+
+  <footer>
+    © 2026 SENAC São Paulo - Todos os direitos reservados.
+  </footer>
+
+ <!-- SCRIPT -->
+
+<script>
+
+async function entrar(){
+
+  let login = document.getElementById("login").value;
+
+  if(login == ""){
+    alert("Digite o login");
+    return;
+  }
+
+  localStorage.setItem("professor", login);
+
+  await fetch('/api/log', {
+
+    method:'POST',
+
+    headers:{
+      'Content-Type':'application/json'
+    },
+
+    body: JSON.stringify({
+      login: login
+    })
+
+  });
+
+  window.location.href = "grade.html";
+
+}
+
+</script>
+</body>
+</html>
